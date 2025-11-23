@@ -3,7 +3,7 @@ package com.macroforge.notificationbus.controller;
 import org.springframework.web.bind.annotation.*;
 import com.macroforge.notificationbus.client.CoreapiClient;
 @RestController
-@RequestMapping("/notificationbus")
+@RequestMapping("/v2")
 public class NotificationbusController {
     private final CoreapiClient coreapiClient;
     public NotificationbusController(CoreapiClient coreapiClient) {
@@ -12,6 +12,6 @@ public class NotificationbusController {
 
     @GetMapping("/{id}")
     public String getNotificationbus(@PathVariable String id) {
-        String coreapiData = coreapiClient.fetchCoreapi(id);        return "notification-bus data for ID: " + id;
+        String coreapiData = coreapiClient.fetchCoreapi(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
